@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chase + Gaby Go Japanese</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4efe8;--paper:#fffdf9;--paper2:#fbf7f1;--ink:#201a16;--muted:#70665d;--line:#ddd3c8;
+      --teal:#0e6c74;--gold:#b9851b;--gold2:#fff4dd;--shadow:0 18px 50px rgba(37,26,17,.08);
+      --radius:24px;--max:1260px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#f7f3ed 0%,#efe6dc 100%);
+      color:var(--ink);
+      font-family:Inter,system-ui,sans-serif;
+      line-height:1.6;
+    }
+    a{color:inherit}
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      background:rgba(247,243,237,0.97);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid #ddd3c8;
+      padding:10px 18px;
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:.86rem;
+    }
+    .topbar-title{font-weight:700}
+    .topbar-hint{color:#7a6c60}
+    .container{max-width:var(--max);margin:0 auto;padding:24px}
+    .hero{
+      position:relative;overflow:hidden;
+      background:linear-gradient(135deg,rgba(255,251,244,.95),rgba(248,238,225,.92));
+      border:1px solid rgba(255,255,255,.7);
+      box-shadow:var(--shadow);
+      border-radius:34px;
+      padding:42px 34px 30px;
+      margin:18px 0 28px;
+    }
+    .hero:before,.hero:after{
+      content:"";position:absolute;border-radius:50%;filter:blur(8px);opacity:.35;
+    }
+    .hero:before{
+      width:320px;height:320px;right:-60px;top:-90px;
+      background:radial-gradient(circle,#d9ecec 0%,rgba(217,236,236,0) 70%);
+    }
+    .hero:after{
+      width:260px;height:260px;left:-40px;bottom:-80px;
+      background:radial-gradient(circle,#fff0d5 0%,rgba(255,240,213,0) 70%);
+    }
+    h1,h2,h3,h4{
+      font-family:"Playfair Display",serif;
+      line-height:1.1;
+    }
+    h1{font-size:clamp(2.5rem,5vw,4.7rem);max-width:13ch;margin-bottom:12px}
+    h2{font-size:clamp(1.6rem,2vw,2.25rem);margin-bottom:8px}
+    h3{font-size:1.25rem;margin-bottom:6px}
+    p{margin:0 0 10px}
+    .hero-grid{
+      position:relative;z-index:1;
+      display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+      gap:20px;align-items:end;
+    }
+    .lede{max-width:72ch;color:var(--muted);font-size:1.04rem}
+    .stat-wrap{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    .stat{
+      background:rgba(255,255,255,.8);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.9);
+      padding:14px 16px;
+      border-radius:18px;
+      min-height:90px;
+      font-size:.92rem;
+    }
+    .stat .k{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    .stat .v{font-size:1.2rem;font-weight:700;margin-top:6px}
+    .quicknav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      background:#fff;border:1px solid var(--line);
+      border-radius:999px;padding:10px 14px;
+      text-decoration:none;font-weight:600;
+      box-shadow:0 6px 20px rgba(0,0,0,.04);
+      font-size:.9rem;
+    }
+    .section{margin:28px 0}
+    .section-head{
+      display:flex;justify-content:space-between;align-items:flex-end;
+      gap:12px;margin-bottom:14px;
+    }
+    .section-head p{color:var(--muted);max-width:70ch;font-size:.95rem}
+    .legend{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{
+      padding:6px 11px;border-radius:999px;font-size:.8rem;font-weight:700;
+    }
+    .food{background:#e7f4f2;color:#135c61}
+    .fun{background:#fff0d7;color:#7d5b16}
+    .shop{background:#f4e8eb;color:#7a2f35}
+    .stay{background:#ececf9;color:#4944a4}
+    .culture{background:#ebe5dc;color:#5d4c37}
+    .photo-row{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:10px;
+      margin-bottom:6px;
+    }
+    .photo-card{
+      border-radius:18px;
+      height:120px;
+      background-size:cover;
+      background-position:center;
+      box-shadow:0 10px 26px rgba(0,0,0,.12);
+    }
+    /* replace these image filenames with your own JPGs in the same folder */
+    .photo-card.temple{background-image:url('sensoji-temple.jpg');}
+    .photo-card.neon{background-image:url('shinjuku-neon.jpg');}
+    .photo-card.disney{background-image:url('disneysea-night.jpg');}
+    .photo-card.aquarium{background-image:url('aqua-park.jpg');}
+
+    .days{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:18px;
+    }
+    .day{
+      background:linear-gradient(180deg,var(--paper),var(--paper2));
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:18px 18px 20px;
+      box-shadow:var(--shadow);
+      display:flex;flex-direction:column;gap:14px;
+    }
+    .day-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+    .day-num{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+    .day-title{font-size:1.4rem;margin:4px 0}
+    .mood{font-size:.9rem;color:var(--muted);max-width:40ch}
+    .day-photo{
+      height:120px;
+      border-radius:18px;
+      background-size:cover;
+      background-position:center;
+      margin-bottom:8px;
+      box-shadow:0 8px 22px rgba(0,0,0,.10);
+    }
+    .day-photo.day1{background-image:url('peninsula-ginza.jpg');}
+    .day-photo.day2{background-image:url('sushi-counter.jpg');}
+    .day-photo.day3{background-image:url('harajuku-street.jpg');}
+    .day-photo.day4{background-image:url('sensoji-temple.jpg');}
+    .day-photo.day5{background-image:url('shinjuku-neon.jpg');}
+    .day-photo.day6{background-image:url('hakone-onsen.jpg');}
+    .day-photo.day7{background-image:url('aqua-park.jpg');}
+    .day-photo.day8{background-image:url('disneysea-night.jpg');}
+
+    .mini-map{
+      height:170px;border-radius:20px;overflow:hidden;
+      border:1px solid #e5ddd3;background:#f4f1eb;
+      margin-bottom:4px;
+    }
+    .mini-map iframe{width:100%;height:100%;border:0}
+    .place-link{text-decoration:none;color:inherit;display:block}
+    .place{
+      background:#fff;
+      border:1px solid #ebe1d7;
+      border-radius:18px;
+      padding:12px 13px 13px;
+      margin-top:8px;
+      transition:.18s ease, box-shadow .18s ease;
+    }
+    .place:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 24px rgba(0,0,0,.06);
+    }
+    .place strong{font-size:.98rem}
+    .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+    .meta span{
+      font-size:.75rem;padding:4px 8px;
+      border-radius:999px;
+      background:#f4efe9;color:#665a4f;
+      border:1px solid #e5dcd1;
+    }
+    .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:8px 11px;border-radius:999px;
+      font-size:.82rem;font-weight:700;
+      border:1px solid var(--line);background:#fff;
+      text-decoration:none;transition:.18s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.map{background:var(--teal);border-color:var(--teal);color:#fff}
+    .btn.official{background:#fff}
+    .btn.book{background:var(--gold2);color:#77520b;border-color:#efd29b}
+    .note{font-size:.85rem;color:var(--muted)}
+    .side-panels{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:16px;
+    }
+    .panel{
+      background:rgba(255,255,255,.85);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.75);
+      border-radius:22px;
+      padding:16px 16px 18px;
+      box-shadow:var(--shadow);
+      font-size:.9rem;
+    }
+    .footer{
+      margin:24px 0 34px;
+      color:var(--muted);
+      font-size:.88rem;
+    }
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .hero{padding:26px 20px 24px}
+      .container{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="topbar-title">Chase + Gaby Go Japanese</span>
+    <span class="topbar-hint">Tap any card or button to open Google Maps</span>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="day-num">Tokyo • Hakone • Spring</p>
+          <h1>Chase + Gaby Go Japanese</h1>
+          <p class="lede">
+            Temples and neon, depachika snacks and Michelin sushi, onsen steam in Hakone,
+            nights at Four Seasons Marunouchi, an aquarium dreamworld, and a full day at DisneySea.
+            Use this as your tap‑to‑open map while you’re out exploring.
+          </p>
+          <div class="quicknav">
+            <a class="pill" href="#days">Day by day</a>
+            <a class="pill" href="#fourseasons">Four Seasons nights</a>
+            <a class="pill" href="#links">Departure</a>
+          </div>
+        </div>
+        <div class="stat-wrap">
+          <div class="stat"><div class="k">Home base</div><div class="v">Four Seasons Marunouchi</div></div>
+          <div class="stat"><div class="k">Highlight meals</div><div class="v">Sushi Shin, Udon Shin</div></div>
+          <div class="stat"><div class="k">Side trip</div><div class="v">Hakone onsen</div></div>
+          <div class="stat"><div class="k">Big fun</div><div class="v">Aqua Park, DisneySea</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Scenes from the week</h2>
+          <p>Neon Shinjuku streets, Asakusa’s Senso‑ji, calm hotel mornings, DisneySea nights, and the glassy glow of Aqua Park Shinagawa.</p>
+        </div>
+      </div>
+      <div class="photo-row">
+        <div class="photo-card temple"></div>
+        <div class="photo-card neon"></div>
+        <div class="photo-card disney"></div>
+        <div class="photo-card aquarium"></div>
+      </div>
+    </section>
+
+    <section class="section" id="days">
+      <div class="section-head">
+        <div>
+          <h2>Day‑by‑day plan</h2>
+          <p>Confirmed anchors are marked clearly; Four Seasons experiences and other ideas are optional overlays you can drop in depending on how you feel that day.</p>
+        </div>
+        <div class="legend">
+          <span class="chip food">Food</span>
+          <span class="chip shop">Shopping</span>
+          <span class="chip culture">Culture</span>
+          <span class="chip fun">Fun / nightlife</span>
+          <span class="chip stay">Stay</span>
+        </div>
+      </div>
+
+      <div class="days">
+        <!-- Day 1 -->
+        <article class="day">
+          <div class="day-top">
+            <div>
+              <div class="day-num">Day 1 • May 1</div>
+              <h3 class="day-title">Arrival + soft Ginza start</h3>
+              <p class="mood">Low‑pressure arrival built around your hotel and Ginza depachika so you can land gently and still feel like you’re “in Tokyo.”</p>
+            </div>
+          </div>
+          <div class="day-photo day1"></div>
+          <div class="mini-map">
+            <iframe src="https://www.google.com/maps?q=Four+Seasons+Hotel+Tokyo+at+Marunouchi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <a class="place-link" href="https://maps.google.com/?q=Four+Seasons+Hotel+Tokyo+at+Marunouchi" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Four Seasons Hotel Tokyo at Marunouchi</strong>
+              <div class="meta"><span class="stay">Confirmed hotel</span><span>Home base</span></div>
+              <p class="note">Your central base for the week, walking distance to Tokyo Station with easy access across the city.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://www.fourseasons.com/tokyo/" target="_blank" rel="noopener noreferrer">Official site</a>
+              </div>
+            </div>
+          </a>
+
+          <a class="place-link" href="https://maps.google.com/?q=Ginza+Mitsukoshi" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Ginza Mitsukoshi</strong>
+              <div class="meta"><span class="shop">Shopping</span><span>Depachika</span></div>
+              <p class="note">Classic Ginza department store with a great food hall — perfect for snacks, first‑night sweets, and easy browsing.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://www.mistore.jp.e.az.hp.transer.com/store/ginza.html" target="_blank" rel="noopener noreferrer">Official site</a>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Day 2 -->
+        <article class="day">
+          <div class="day-top">
+            <div>
+              <div class="day-num">Day 2 • May 2</div>
+              <h3 class="day-title">Michelin sushi night</h3>
+              <p class="mood">Your cleanest fine‑dining night, with Sushi Shin as the core omakase experience.</p>
+            </div>
+          </div>
+          <div class="day-photo day2"></div>
+          <div class="mini-map">
+            <iframe src="https://www.google.com/maps?q=Sushi+Shin+Nishiazabu&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <a class="place-link" href="https://maps.google.com/?q=Sushi+Shin+Nishiazabu" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Sushi Shin Nishiazabu</strong>
+              <div class="meta"><span class="food">Fine dining</span><span>Omakase counter</span></div>
+              <p class="note">Offered by concierge for May 2 at 6:00 PM, counter seats for 2, omakase at JPY 41,745 per person.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="http://sushi-shin.com" target="_blank" rel="noopener noreferrer">Official site</a>
+              </div>
+            </div>
+          </a>
+
+          <div class="place">
+            <strong>Sushi Korin &amp; Ginza Tsukasa (comparison)</strong>
+            <div class="meta"><span class="food">Alternative sushi options</span></div>
+            <p class="note">Kept as backup / comparison benchmarks in case you want to weigh other Michelin‑style sushi rooms.</p>
+            <div class="links">
+              <a class="btn map" href="https://maps.google.com/?q=Sushi+Korin+Tokyo" target="_blank" rel="noopener noreferrer">Sushi Korin (Maps)</a>
+              <a class="btn official" href="https://guide.michelin.com/us/en/tokyo-region/tokyo/restaurant/sushi-korin" target="_blank" rel="noopener noreferrer">Sushi Korin (Michelin)</a>
+              <a class="btn map" href="https://maps.google.com/?q=Ginza+Tsukasa+Tokyo" target="_blank" rel="noopener noreferrer">Ginza Tsukasa (Maps)</a>
+              <a class="btn official" href="https://guide.michelin.com/us/en/tokyo-region/tokyo/restaurant/ginza-tsukasa" target="_blank" rel="noopener noreferrer">Ginza Tsukasa (Michelin)</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Day 3 -->
+        <article class="day">
+          <div class="day-top">
+            <div>
+              <div class="day-num">Day 3 • May 3</div>
+              <h3 class="day-title">Vintage, department stores, and easy wandering</h3>
+              <p class="mood">Fashion, browsing, and food halls with room for cafes, photobooths, and whatever feels right.</p>
+            </div>
+          </div>
+          <div class="day-photo day3"></div>
+          <div class="mini-map">
+            <iframe src="https://www.google.com/maps?q=Cat+Street+Harajuku+Tokyo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <a class="place-link" href="https://maps.google.com/?q=Cat+Street+Harajuku+Tokyo" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Cat Street</strong>
+              <div class="meta"><span class="shop">Shopping</span><span>Vintage / streetwear</span></div>
+              <p class="note">Great for wandering between vintage, small boutiques, and casual street photos.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="place-link" href="https://maps.google.com/?q=Isetan+Shinjuku" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Isetan Shinjuku</strong>
+              <div class="meta"><span class="shop">Shopping</span><span>Food hall</span></div>
+              <p class="note">A heavier‑hitting department store with a great basement food hall if you want more depachika time.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://www.mistore.jp.e.az.hp.transer.com/store/shinjuku.html" target="_blank" rel="noopener noreferrer">Official site</a>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Day 4 -->
+        <article class="day">
+          <div class="day-top">
+            <div>
+              <div class="day-num">Day 4 • May 4</div>
+              <h3 class="day-title">Knife shopping and temple area</h3>
+              <p class="mood">Craftsmanship and classic Tokyo: knives, tools, and a temple stop all within an easy radius.</p>
+            </div>
+          </div>
+          <div class="day-photo day4"></div>
+          <div class="mini-map">
+            <iframe src="https://www.google.com/maps?q=KAMA-ASA+Kappabashi+Tokyo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <a class="place-link" href="https://maps.google.com/?q=KAMA-ASA+Kappabashi+Tokyo" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>KAMA‑ASA</strong>
+              <div class="meta"><span class="shop">Shopping</span><span>Japanese steel</span></div>
+              <p class="note">One of the strongest knife and cookware anchors; good for exploring engraving options and serious kitchen gear.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://kama-asa.co.jp/en-us" target="_blank" rel="noopener noreferrer">Official site</a>
+                <a class="btn book" href="https://kama-asa.co.jp/en-us/pages/shops" target="_blank" rel="noopener noreferrer">Store info</a>
+              </div>
+            </div>
+          </a>
+
+          <a class="place-link" href="https://maps.google.com/?q=Tsubaya+Knives+Tokyo" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Tsubaya Knives</strong>
+              <div class="meta"><span class="shop">Shopping</span><span>Knives &amp; engraving</span></div>
+              <p class="note">A second strong knife‑store anchor with more information available in English via the official site.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://tsubaya.jp/en" target="_blank" rel="noopener noreferrer">Official site</a>
+              </div>
+            </div>
+          </a>
+
+          <a class="place-link" href="https://maps.google.com/?q=Senso-ji+Temple" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Senso‑ji</strong>
+              <div class="meta"><span class="culture">Culture</span><span>Temple</span></div>
+              <p class="note">Classic Tokyo temple stop in Asakusa that pairs well with the knife‑shopping area.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://www.senso-ji.jp/english/" target="_blank" rel="noopener noreferrer">Official site</a>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Day 5 -->
+        <article class="day">
+          <div class="day-top">
+            <div>
+              <div class="day-num">Day 5 • May 5</div>
+              <h3 class="day-title">Udon Shin and neon Shinjuku</h3>
+              <p class="mood">A beloved, casual‑special meal that flows into lights, karaoke, and nighttime city photos.</p>
+            </div>
+          </div>
+          <div class="day-photo day5"></div>
+          <div class="mini-map">
+            <iframe src="https://www.google.com/maps?q=Udon+Shin+Tokyo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <a class="place-link" href="https://maps.google.com/?q=Udon+Shin+Tokyo" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Udon Shin</strong>
+              <div class="meta"><span class="food">Confirmed reservation</span><span>May 5, 8:00 PM</span></div>
+              <p class="note">Already on your books; the official site backs up the made‑to‑order, worth‑the‑wait feel you’re going for.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://udonshin.com" target="_blank" rel="noopener noreferrer">Official site</a>
+              </div>
+            </div>
+          </a>
+
+          <a class="place-link" href="https://maps.google.com/?q=Shinjuku+Tokyo" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Shinjuku area</strong>
+              <div class="meta"><span class="fun">Fun / nightlife</span><span>Neon &amp; karaoke</span></div>
+              <p class="note">Best shot at neon city photos, late‑night bar hopping, and karaoke without a long ride back afterward.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Day 6–7 -->
+        <article class="day">
+          <div class="day-top">
+            <div>
+              <div class="day-num">Days 6–7 • May 6–7</div>
+              <h3 class="day-title">Hakone ryokan time</h3>
+              <p class="mood">Slower, scenic, onsen‑focused time away from the city for reset and deeper conversations.</p>
+            </div>
+          </div>
+          <div class="day-photo day6"></div>
+          <div class="mini-map">
+            <iframe src="https://www.google.com/maps?q=Hakone+Kowakien+Ten-yu&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <a class="place-link" href="https://maps.google.com/?q=Hakone+Kowakien+Ten-yu" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Hakone Kowakien Ten‑yu (to be confirmed)</strong>
+              <div class="meta"><span class="stay">Planned stay</span><span>Check exact property name</span></div>
+              <p class="note">Matches the property in your planning file; swap this if your final booking uses a different ryokan name.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://www.ten-yu.com/en/" target="_blank" rel="noopener noreferrer">Official site</a>
+                <a class="btn book" href="https://www.ten-yu.com/en/reservation/" target="_blank" rel="noopener noreferrer">Official booking</a>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Day 7 -->
+        <article class="day">
+          <div class="day-top">
+            <div>
+              <div class="day-num">Day 7 • May 7</div>
+              <h3 class="day-title">Aqua Park Shinagawa</h3>
+              <p class="mood">Indoor aquarium‑style immersion with lights and glass — a playful, visually driven evening.</p>
+            </div>
+          </div>
+          <div class="day-photo day7"></div>
+          <div class="mini-map">
+            <iframe src="https://www.google.com/maps?q=Maxell+Aqua+Park+Shinagawa&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <a class="place-link" href="https://maps.google.com/?q=Maxell+Aqua+Park+Shinagawa" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Maxell Aqua Park Shinagawa</strong>
+              <div class="meta"><span class="fun">Fun</span><span>Requested</span></div>
+              <p class="note">Near Shinagawa Station, with tickets and time slots managed via the official site.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://www.aqua-park.jp/en/aqua/index.html" target="_blank" rel="noopener noreferrer">Official site</a>
+                <a class="btn book" href="https://www.aqua-park.jp/en/aqua/ticket/" target="_blank" rel="noopener noreferrer">Tickets</a>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Day 8 -->
+        <article class="day">
+          <div class="day-top">
+            <div>
+              <div class="day-num">Day 8 • May 8</div>
+              <h3 class="day-title">DisneySea day</h3>
+              <p class="mood">A full, playful date day dedicated entirely to one park so nothing feels rushed or overstuffed.</p>
+            </div>
+          </div>
+          <div class="day-photo day8"></div>
+          <div class="mini-map">
+            <iframe src="https://www.google.com/maps?q=Tokyo+DisneySea&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <a class="place-link" href="https://maps.google.com/?q=Tokyo+DisneySea" target="_blank" rel="noopener noreferrer">
+            <div class="place">
+              <strong>Tokyo DisneySea</strong>
+              <div class="meta"><span class="fun">Fun</span><span>Requested</span></div>
+              <p class="note">Kept as its own day to protect the fun, nostalgic, kid‑like energy you want from it.</p>
+              <div class="links">
+                <span class="btn map">Open in Google Maps</span>
+                <a class="btn official" href="https://www.tokyodisneyresort.jp/en/tds/" target="_blank" rel="noopener noreferrer">Official site</a>
+                <a class="btn book" href="https://www.tokyodisneyresort.jp/en/ticket/index.html" target="_blank" rel="noopener noreferrer">Tickets</a>
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="fourseasons">
+      <div class="section-head">
+        <div>
+          <h2>Four Seasons dining overlays</h2>
+          <p>Premium, non‑Japanese or mixed‑cuisine nights you can plug into open evenings once you both pick your favorites.</p>
+        </div>
+      </div>
+      <div class="side-panels">
+        <div class="panel">
+          <h3>SÉZANNE (Four Seasons Marunouchi)</h3>
+          <p class="note">Your most “event dinner” option, best used as one big splurge night when you want ultra‑refined French.</p>
+          <div class="links">
+            <a class="btn official" href="https://www.fourseasons.com/tokyo/dining/" target="_blank" rel="noopener noreferrer">Marunouchi dining page</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>est (Four Seasons Otemachi)</h3>
+          <p class="note">Michelin‑starred contemporary French using Japanese ingredients at Four Seasons Otemachi; a strong non‑Japanese luxury choice.</p>
+          <div class="links">
+            <a class="btn official" href="https://www.fourseasons.com/otemachi/dining/restaurants/est/" target="_blank" rel="noopener noreferrer">Official restaurant page</a>
+            <a class="btn official" href="https://www.fourseasons.com/otemachi/dining/" target="_blank" rel="noopener noreferrer">Otemachi dining</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Maison Marunouchi (Four Seasons Marunouchi)</h3>
+          <p class="note">More relaxed than SÉZANNE but still polished; ideal for a chic lunch or dinner that doesn’t dominate the day.</p>
+          <div class="links">
+            <a class="btn official" href="https://www.fourseasons.com/tokyo/dining/" target="_blank" rel="noopener noreferrer">Official dining page</a>
+            <a class="btn official" href="https://www.fourseasons.com/tokyo/dining/menus/maison-marunouchi-set-menu/" target="_blank" rel="noopener noreferrer">Set menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="links">
+      <div class="section-head">
+        <div>
+          <h2>Departure car note</h2>
+          <p>The larger Four Seasons SUV is safer than a regular taxi if you have more than two large suitcases plus shopping bags by the end of the trip.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="note">Use Four Seasons Hotel Tokyo at Marunouchi as your base for arranging transfers to and from Haneda.</p>
+        <div class="links">
+          <a class="btn official" href="https://www.fourseasons.com/tokyo/" target="_blank" rel="noopener noreferrer">Four Seasons Tokyo at Marunouchi</a>
+          <a class="btn official" href="https://tokyo-haneda.com/en/" target="_blank" rel="noopener noreferrer">Haneda Airport</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">
+      Color key: Food (reservations and Michelin targets), Shopping (vintage, department stores, knives),
+      Culture (temples, Hakone), Fun / nightlife (Aqua Park, DisneySea, Shinjuku, photos, karaoke).
+    </p>
+  </div>
+</body>
+</html>
